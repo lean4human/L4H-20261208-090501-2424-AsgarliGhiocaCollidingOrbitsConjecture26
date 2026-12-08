@@ -234,9 +234,9 @@ private theorem coefficient_transcendental :
   exact ht' (by simpa [P] using h0)
 
 /-- A translated Frobenius family refutes the full four-way implication. -/
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro conjecture
-  have h := conjecture Base.{u} 2 2 (by decide) c (start 3) (start 5) (start 3)
+  have h := conjecture Base 2 2 (by decide) c (start 3) (start 5) (start 3)
     infinitely_many_parameters
   rcases h with h₁ | h₂ | h₃ | h₄
   · obtain ⟨g, k, m, n, hk, h⟩ := h₁
