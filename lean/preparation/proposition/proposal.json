@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L$ be a field of prime characteristic $p>0$ with a fixed algebraic closure $\\overline L$. Let $d\\ge2$ and take $c_0,\\ldots,c_{d-2},\\alpha_1,\\alpha_2,\\beta\\in L[z]$. For every $\\lambda\\in\\overline L$ set",
+      "id": "normal_form",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Field L] (p : ℕ) [Fact p.Prime] [CharP L p]\n    (d : ℕ) (hd : 2 ≤ d) (c : Fin (d - 1) → L[X]) (α₁ α₂ β : L[X]),\n    let f := Collision26.family d c\n    let a₁ := Collision26.markedValue α₁\n    let a₂ := Collision26.markedValue α₂\n    let b := Collision26.markedValue β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in\\overline L:\\exists m,n\\ge 1,\\ f_\\lambda^{\\circ m}(\\alpha_1(\\lambda))=f_\\lambda^{\\circ n}(\\alpha_2(\\lambda))=\\beta(\\lambda)\\}.$$",
+      "id": "infinite_common_parameters",
+      "lean_fragment": "    Set.Infinite {parameter : AlgebraicClosure L |\n      ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n        (f parameter)^[m] (a₁ parameter) = b parameter ∧\n        (f parameter)^[n] (a₂ parameter) = b parameter} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(1)** There is a polynomial family $g_\\lambda(x)$ with coefficients polynomial in $\\lambda$ over $L$, and there are fixed integers $k>0$ and $m,n\\ge0$, such that for every $\\lambda\\in\\overline L$",
+      "id": "commuting_family",
+      "lean_fragment": "    (∃ (g : L[X][X]) (k m n : ℕ), 0 < k ∧\n      ∀ parameter : AlgebraicClosure L,\n        let G := (Collision26.specialize g parameter).eval\n        (f parameter)^[k] ∘ G = G ∘ (f parameter)^[k] ∧\n        ((f parameter)^[m] (a₁ parameter) = G ((f parameter)^[n] (a₂ parameter)) ∨\n         (f parameter)^[m] (a₂ parameter) = G ((f parameter)^[n] (a₁ parameter)))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(2)** There are a positive integer $k$ and a fixed index $j\\in\\{1,2\\}$ such that",
+      "id": "persistent_hit",
+      "lean_fragment": "    (∃ k : ℕ, 0 < k ∧\n      ((∀ parameter, (f parameter)^[k] (a₁ parameter) = b parameter) ∨\n       (∀ parameter, (f parameter)^[k] (a₂ parameter) = b parameter))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(3)** For each $\\lambda\\in\\overline L$, the polynomial $\\widetilde f_\\lambda$ satisfies",
+      "id": "additivity_and_preperiodicity",
+      "lean_fragment": "    (∀ parameter : AlgebraicClosure L,\n      (∀ x y, f₀ parameter (x + y) = f₀ parameter x + f₀ parameter y) ∧\n      Collision26.preperiodic (f₀ parameter) (a₂ parameter - a₁ parameter) ∧\n      Collision26.preperiodic (f₀ parameter) (b parameter - a₁ parameter)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(4)** Every coefficient of each of the indicated polynomials lies in the algebraic closure $\\overline{\\mathbb F}_p$ of the prime field inside $\\overline L$.",
+      "id": "prime_field_coefficients",
+      "lean_fragment": "    ((∀ i, Collision26.algebraicCoefficients p (c i)) ∧\n      Collision26.algebraicCoefficients p α₁ ∧\n      Collision26.algebraicCoefficients p α₂ ∧\n      Collision26.algebraicCoefficients p β)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7097528ab7bf7ddb47ca8869f1dd0ddd84a25a6c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full implication for normalized families in positive characteristic with two moving starting sections and a moving target.",
+      "credit": "Shamil Asgarli and Dragos Ghioca propose Conjecture 2.6 in arXiv:2508.06279v1 (8 August 2025). The statement is retained in v2 (1 April 2026) and in Math. Z. 313(2), article 29 (2026), DOI 10.1007/s00209-026-04043-2.",
+      "motivation": "The authors ask whether infinitely many common-target parameters in a polynomial family force one of four arithmetic or dynamical relations.",
+      "statement": "Let $L$ be a field of prime characteristic $p>0$ with a fixed algebraic closure $\\overline L$. Let $d\\ge2$ and take $c_0,\\ldots,c_{d-2},\\alpha_1,\\alpha_2,\\beta\\in L[z]$. For every $\\lambda\\in\\overline L$ set\n\n$$f_\\lambda(x)=x^d+\\sum_{i=0}^{d-2}c_i(\\lambda)x^i.$$\n\nWrite $f^{\\circ n}$ for the $n$th compositional iterate, with $f^{\\circ0}=\\mathrm{id}$. The common-target parameter set is\n\n$$C(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in\\overline L:\\exists m,n\\ge 1,\\ f_\\lambda^{\\circ m}(\\alpha_1(\\lambda))=f_\\lambda^{\\circ n}(\\alpha_2(\\lambda))=\\beta(\\lambda)\\}.$$\n\nConjecture 2.6 asserts that if $C(\\alpha_1,\\alpha_2;\\beta)$ is infinite, at least one of the following four conclusions holds.\n\n**(1)** There is a polynomial family $g_\\lambda(x)$ with coefficients polynomial in $\\lambda$ over $L$, and there are fixed integers $k>0$ and $m,n\\ge0$, such that for every $\\lambda\\in\\overline L$\n\n$$f_\\lambda^{\\circ k}\\circ g_\\lambda=g_\\lambda\\circ f_\\lambda^{\\circ k}.$$\n\nand\n\n$$f_\\lambda^{\\circ m}(\\alpha_1(\\lambda))=g_\\lambda(f_\\lambda^{\\circ n}(\\alpha_2(\\lambda)))\\quad\\text{or}\\quad f_\\lambda^{\\circ m}(\\alpha_2(\\lambda))=g_\\lambda(f_\\lambda^{\\circ n}(\\alpha_1(\\lambda))).$$\n\nThe family $g_\\lambda$ may be unnormalized. One can choose the orientation globally because each equality is polynomial in $\\lambda$ and $\\overline L$ is infinite.\n\n**(2)** There are a positive integer $k$ and a fixed index $j\\in\\{1,2\\}$ such that\n\n$$f_\\lambda^{\\circ k}(\\alpha_j(\\lambda))=\\beta(\\lambda)\\qquad(\\lambda\\in\\overline L).$$\n\n**(3)** For each $\\lambda\\in\\overline L$, the polynomial $\\widetilde f_\\lambda$ satisfies\n\n$$\\widetilde f_\\lambda(x)=f_\\lambda(x)-c_0(\\lambda),\\qquad \\widetilde f_\\lambda(x+y)=\\widetilde f_\\lambda(x)+\\widetilde f_\\lambda(y)\\quad(x,y\\in\\overline L).$$\n\nBoth points\n\n$$\\delta_1(\\lambda)=\\alpha_2(\\lambda)-\\alpha_1(\\lambda),\\qquad \\delta_2(\\lambda)=\\beta(\\lambda)-\\alpha_1(\\lambda).$$\n\nare preperiodic under $\\widetilde f_\\lambda$. For each of the two points $u$, this means\n\n$$\\exists\\,0\\le r<s,\\qquad \\widetilde f_\\lambda^{\\circ r}(u)=\\widetilde f_\\lambda^{\\circ s}(u).$$\n\nThe witnessing times may depend on $u$ and $\\lambda$.\n\n**(4)** Every coefficient of each of the indicated polynomials lies in the algebraic closure $\\overline{\\mathbb F}_p$ of the prime field inside $\\overline L$.\n\n$$c_i(z)\\in\\overline{\\mathbb F}_p[z]\\quad(0\\le i\\le d-2),\\qquad \\alpha_1(z),\\alpha_2(z),\\beta(z)\\in\\overline{\\mathbb F}_p[z].$$",
+      "title": "Asgarli–Ghioca Conjecture 2.6 on Colliding Orbits in Positive Characteristic"
+    },
+    "zh": {
+      "contribution": "目标完整形式化正特征下正常形多项式族的蕴含式，两个起点截面和目标截面均可随参数变化。",
+      "credit": "Shamil Asgarli 与 Dragos Ghioca 在 2025 年 8 月 8 日的首版预印本提出猜想 2.6，2026 年 4 月 1 日的第二版和 Math. Z. 313(2) 第 29 号文章均保留同一猜想。",
+      "motivation": "作者问，多项式族有无穷多个参数使两条轨道命中公共目标时，是否必有四类算术或动力学关系之一。",
+      "statement": "设 $L$ 是特征为素数 $p>0$ 的域，固定其代数闭包 $\\overline L$。取整数 $d\\ge2$ 和多项式 $c_0,\\ldots,c_{d-2},\\alpha_1,\\alpha_2,\\beta\\in L[z]$。对每个 $\\lambda\\in\\overline L$，定义\n\n$$f_\\lambda(x)=x^d+\\sum_{i=0}^{d-2}c_i(\\lambda)x^i.$$\n\n用 $f^{\\circ n}$ 表示 $n$ 次复合迭代，并取 $f^{\\circ0}=\\mathrm{id}$。公共目标的参数集为\n\n$$C(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in\\overline L:\\exists m,n\\ge 1,\\ f_\\lambda^{\\circ m}(\\alpha_1(\\lambda))=f_\\lambda^{\\circ n}(\\alpha_2(\\lambda))=\\beta(\\lambda)\\}.$$\n\n猜想 2.6 断言，若 $C(\\alpha_1,\\alpha_2;\\beta)$ 无穷，则以下四项至少成立一项。\n\n**(1)** 存在多项式族 $g_\\lambda(x)$，其系数是关于 $\\lambda$ 的 $L$ 上多项式，并存在固定整数 $k>0$、$m,n\\ge0$，使得对每个 $\\lambda\\in\\overline L$ 都有\n\n$$f_\\lambda^{\\circ k}\\circ g_\\lambda=g_\\lambda\\circ f_\\lambda^{\\circ k}.$$\n\n并且\n\n$$f_\\lambda^{\\circ m}(\\alpha_1(\\lambda))=g_\\lambda(f_\\lambda^{\\circ n}(\\alpha_2(\\lambda)))\\quad\\text{或}\\quad f_\\lambda^{\\circ m}(\\alpha_2(\\lambda))=g_\\lambda(f_\\lambda^{\\circ n}(\\alpha_1(\\lambda))).$$\n\n允许 $g_\\lambda$ 采用一般形式。两式都是关于 $\\lambda$ 的多项式等式，而 $\\overline L$ 无穷，因此可以对全体参数固定同一个方向。\n\n**(2)** 存在正整数 $k$ 和固定指标 $j\\in\\{1,2\\}$，使得\n\n$$f_\\lambda^{\\circ k}(\\alpha_j(\\lambda))=\\beta(\\lambda)\\qquad(\\lambda\\in\\overline L).$$\n\n**(3)** 对每个 $\\lambda\\in\\overline L$，多项式 $\\widetilde f_\\lambda$ 满足\n\n$$\\widetilde f_\\lambda(x)=f_\\lambda(x)-c_0(\\lambda),\\qquad \\widetilde f_\\lambda(x+y)=\\widetilde f_\\lambda(x)+\\widetilde f_\\lambda(y)\\quad(x,y\\in\\overline L).$$\n\n并且以下两点\n\n$$\\delta_1(\\lambda)=\\alpha_2(\\lambda)-\\alpha_1(\\lambda),\\qquad \\delta_2(\\lambda)=\\beta(\\lambda)-\\alpha_1(\\lambda).$$\n\n在 $\\widetilde f_\\lambda$ 下均预周期。也就是说，对上述两点中的每个 $u$ 都有\n\n$$\\exists\\,0\\le r<s,\\qquad \\widetilde f_\\lambda^{\\circ r}(u)=\\widetilde f_\\lambda^{\\circ s}(u).$$\n\n见证时间可以随 $u$ 和 $\\lambda$ 改变。\n\n**(4)** 下列多项式的每个系数均属于 $\\overline L$ 中素域的代数闭包 $\\overline{\\mathbb F}_p$。\n\n$$c_i(z)\\in\\overline{\\mathbb F}_p[z]\\quad(0\\le i\\le d-2),\\qquad \\alpha_1(z),\\alpha_2(z),\\beta(z)\\in\\overline{\\mathbb F}_p[z].$$",
+      "title": "正特征中轨道碰撞的 Asgarli–Ghioca 猜想 2.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090501-2424-AsgarliGhiocaCollidingOrbitsConjecture26",
+  "review_scope": {
+    "boundary_cases": "Includes p dividing d, d = 2, finite base fields, and equal marked sections. Initial hits and persistent hits are strictly positive. Condition (1) permits zero orbit times.",
+    "correspondence": {
+      "conclusion": "At least one of the commuting family relation, a persistent hit, additive specializations with both differences preperiodic, or prime-field algebraicity of the listed coefficients.",
+      "correspondence": "Both publication languages and the frozen manuscript agree with the formal target. A polynomial identity over the infinite closure allows the orbit relation to choose an orientation globally.",
+      "definitions": "Polynomial evaluation uses the canonical algebraic closure. The orbit exponents are compositional iterates. Prime-field algebraicity is coefficientwise.",
+      "hypotheses": "Arbitrary prime characteristic, fixed degree d ≥ 2, normal form, three marked polynomials over L and infinitely many parameters with two positive-time hits.",
+      "reviewer": "site-review-O4LRXJl50GnD9hZstxhp04Ba1_MFe9h_b2Wg7plCnJg",
+      "scope": "The entire implication in Conjecture 2.6. Its context includes narrow earlier theorems for x^d + λ and fixed marked points.",
+      "source_statement": "arXiv:2508.06279v2 §2.3, Conjecture 2.6, equations (2.3.1)–(2.3.2), pp. 6–7. Section 1.1, p. 1, fixes iteration and field conventions."
+    },
+    "dependencies": "The target imports Mathlib. The independently compiled full disproof imports Target and uses Mathlib through that file.",
+    "domains": "Any field L of prime characteristic and its algebraic closure, polynomial families over L and positive or nonnegative iterate times as indicated by each clause.",
+    "nonvacuity": "A translated Frobenius family in characteristic two has common hits on infinitely many roots of unity. This also provides a witness against every consequent.",
+    "preparer": "site-publication-7097528ab7bf7ddb47ca8869f1dd0ddd84a25a6c",
+    "reviewer": "site-review-O4LRXJl50GnD9hZstxhp04Ba1_MFe9h_b2Wg7plCnJg",
+    "source_sha256": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90",
+    "target_digest": "9a6a2bcfa9fdc0caa7c52e7e74fd43c061381b59f00f82876bb6e7b037e510a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Dragos Ghioca"
+    ],
+    "locator": "§2.3, Conjecture 2.6, eqs. (2.3.1)–(2.3.2), pp. 6–7. Iteration and prime-field closure notation in §1.1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Ghioca formulate Conjecture 2.6 in the 2025 preprint and retain it in the 2026 revision. Their Theorems 1.1 and 2.1 address the family x^d + λ with fixed marked points.",
+    "revision": "7097528ab7bf7ddb47ca8869f1dd0ddd84a25a6c",
+    "sha256": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90"
+  },
+  "source_digest": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90",
+  "sources": {
+    "README.md": {
+      "sha256": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nuniverse u\n\n/-- Evaluate a marked polynomial at a parameter in the fixed algebraic closure. -/\nnoncomputable def Collision26.markedValue {L : Type u} [Field L]\n    (a : L[X]) (parameter : AlgebraicClosure L) : AlgebraicClosure L :=\n  a.eval₂ (algebraMap L (AlgebraicClosure L)) parameter\n\n/-- A monic degree-`d` family with vanishing coefficient of degree `d - 1`. -/\nnoncomputable def Collision26.family {L : Type u} [Field L] (d : ℕ)\n    (c : Fin (d - 1) → L[X]) (parameter x : AlgebraicClosure L) : AlgebraicClosure L :=\n  x ^ d + ∑ i : Fin (d - 1), Collision26.markedValue (c i) parameter * x ^ (i : ℕ)\n\n/-- Specialize a polynomial in the dynamical variable with polynomial coefficients in the parameter. -/\nnoncomputable def Collision26.specialize {L : Type u} [Field L] (g : L[X][X])\n    (parameter : AlgebraicClosure L) : (AlgebraicClosure L)[X] :=\n  g.map (eval₂RingHom (algebraMap L (AlgebraicClosure L)) parameter)\n\n/-- Preperiodicity permits a first repeat at time zero. -/\ndef Collision26.preperiodic {K : Type*} (F : K → K) (x : K) : Prop :=\n  ∃ r s : ℕ, r < s ∧ F^[r] x = F^[s] x\n\n/-- Each coefficient belongs to the algebraic closure of the prime field inside the base field. -/\ndef Collision26.algebraicCoefficients {L : Type u} [Field L] (p : ℕ) [CharP L p]\n    (a : L[X]) : Prop :=\n  letI := ZMod.algebra L p\n  ∀ i : ℕ, IsAlgebraic (ZMod p) (a.coeff i)\n\n/-- Asgarli–Ghioca, arXiv:2508.06279v2, Conjecture 2.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Field L] (p : ℕ) [Fact p.Prime] [CharP L p]\n    (d : ℕ) (hd : 2 ≤ d) (c : Fin (d - 1) → L[X]) (α₁ α₂ β : L[X]),\n    let f := Collision26.family d c\n    let a₁ := Collision26.markedValue α₁\n    let a₂ := Collision26.markedValue α₂\n    let b := Collision26.markedValue β\n    let f₀ := fun parameter x =>\n      f parameter x - Collision26.markedValue (c ⟨0, by omega⟩) parameter\n    Set.Infinite {parameter : AlgebraicClosure L |\n      ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n        (f parameter)^[m] (a₁ parameter) = b parameter ∧\n        (f parameter)^[n] (a₂ parameter) = b parameter} →\n    (∃ (g : L[X][X]) (k m n : ℕ), 0 < k ∧\n      ∀ parameter : AlgebraicClosure L,\n        let G := (Collision26.specialize g parameter).eval\n        (f parameter)^[k] ∘ G = G ∘ (f parameter)^[k] ∧\n        ((f parameter)^[m] (a₁ parameter) = G ((f parameter)^[n] (a₂ parameter)) ∨\n         (f parameter)^[m] (a₂ parameter) = G ((f parameter)^[n] (a₁ parameter)))) ∨\n    (∃ k : ℕ, 0 < k ∧\n      ((∀ parameter, (f parameter)^[k] (a₁ parameter) = b parameter) ∨\n       (∀ parameter, (f parameter)^[k] (a₂ parameter) = b parameter))) ∨\n    (∀ parameter : AlgebraicClosure L,\n      (∀ x y, f₀ parameter (x + y) = f₀ parameter x + f₀ parameter y) ∧\n      Collision26.preperiodic (f₀ parameter) (a₂ parameter - a₁ parameter) ∧\n      Collision26.preperiodic (f₀ parameter) (b parameter - a₁ parameter)) ∨\n    ((∀ i, Collision26.algebraicCoefficients p (c i)) ∧\n      Collision26.algebraicCoefficients p α₁ ∧\n      Collision26.algebraicCoefficients p α₂ ∧\n      Collision26.algebraicCoefficients p β)\n",
+    "state": "preparing",
+    "target_digest": "9a6a2bcfa9fdc0caa7c52e7e74fd43c061381b59f00f82876bb6e7b037e510a0"
+  },
+  "target_id": "proposition"
+}
