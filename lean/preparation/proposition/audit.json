@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes d = p = 2, finite base fields and coincident marked sections.",
+      "clause": "normal_form",
+      "conclusion": "The specialized family is monic of degree d with zero coefficient at d - 1.",
+      "definitions": "Fin (d - 1) indexes 0 through d - 2. eval₂ uses the canonical embedding into the algebraic closure.",
+      "dependencies": "Mathlib Field, CharP, AlgebraicClosure and Polynomial.",
+      "hypotheses": "Field L, Fact p.Prime, CharP L p and 2 ≤ d.",
+      "nonvacuity": "The proof specializes to a nonconstant quadratic family over an algebraically closed field of characteristic two.",
+      "quantifiers": "All fields L, primes p realizing the characteristic, degrees d at least two, coefficient tuples and marked polynomials.",
+      "scope_and_credit": "Asgarli and Ghioca, §1.1 and equation (2.3.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The times may differ and may vary with the parameter. A zero-time equality by itself does not qualify.",
+      "clause": "infinite_common_parameters",
+      "conclusion": "Infinitude is the antecedent of the four-way disjunction.",
+      "definitions": "Set.Infinite on the subset of AlgebraicClosure L defined by two compositional iterate equalities.",
+      "dependencies": "Mathlib Function.iterate and Set.Infinite.",
+      "hypotheses": "Both starting sections and the common target are evaluated at the same parameter.",
+      "nonvacuity": "The disproof uses primitive roots of strictly increasing positive odd orders.",
+      "quantifiers": "For each parameter in the infinite set, there are two independently chosen positive times for that same parameter.",
+      "scope_and_credit": "Asgarli and Ghioca, §1.1 and the definition of C in Conjecture 2.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either m or n may be zero. Both orbit orientations are included.",
+      "clause": "commuting_family",
+      "conclusion": "One of the two orbit equalities holds. A pointwise disjunction is equivalent to a global orientation because the product of the two polynomial differences vanishes on the infinite closure.",
+      "definitions": "L[X][X] is polynomial in the orbit coordinate with coefficients polynomial in the parameter. Equality of polynomial functions over the infinite closure is equality of polynomials.",
+      "dependencies": "Mathlib evaluation, composition and iterates.",
+      "hypotheses": "No normal form is imposed on g. Commutation is with the k-th iterate.",
+      "nonvacuity": "For instance equal starting sections allow the identity family and m = n = 0.",
+      "quantifiers": "One polynomial family g and fixed times k > 0 and m,n ≥ 0 work for every parameter.",
+      "scope_and_credit": "Asgarli and Ghioca, Conjecture 2.6(1), equation (2.3.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of a starting section and target at time zero alone does not witness the clause.",
+      "clause": "persistent_hit",
+      "conclusion": "A starting section hits the target on every fiber at the same positive time.",
+      "definitions": "The disjunction of two universally quantified equations encodes the two possible fixed indices.",
+      "dependencies": "Mathlib Function.iterate evaluates the same iterate index after each parameter specialization.",
+      "hypotheses": "The family and marked polynomials are those already quantified.",
+      "nonvacuity": "Persistent hits occur, for example, with a zero start and target in the constant family x ↦ x^d.",
+      "quantifiers": "There is one positive k and one fixed index j that work for every parameter.",
+      "scope_and_credit": "Asgarli and Ghioca, §1.1 and Conjecture 2.6(2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The times for the two differences may vary independently with the parameter. Periodic points are included.",
+      "clause": "additivity_and_preperiodicity",
+      "conclusion": "The same constant-free specialization is additive and both specified differences are preperiodic under it.",
+      "definitions": "f₀ subtracts the constant coefficient c₀. Preperiodicity is a repeat of two compositional iterates.",
+      "dependencies": "Collision26.preperiodic and Mathlib Function.iterate.",
+      "hypotheses": "Degree at least two guarantees the coefficient index 0. All points are in the fixed algebraic closure.",
+      "nonvacuity": "For x ↦ x² in characteristic two, equal marked sections make both differences zero, which is fixed.",
+      "quantifiers": "For every parameter, check additivity for all x and y. For each of the two differences there exist repeat times 0 ≤ r < s for that parameter.",
+      "scope_and_credit": "Asgarli and Ghioca, §1.1 and Conjecture 2.6(3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no requirement that the coefficients already belong to the prime field itself.",
+      "clause": "prime_field_coefficients",
+      "conclusion": "All listed polynomials have coefficients in the algebraic closure of the prime field.",
+      "definitions": "IsAlgebraic over ZMod p is membership in the algebraic closure of the prime field after embedding L into its closure.",
+      "dependencies": "Mathlib ZMod.algebra and IsAlgebraic.",
+      "hypotheses": "The structural map of the prime field into L is ZMod.algebra L p.",
+      "nonvacuity": "Polynomials defined over finite extensions of the prime field meet the clause.",
+      "quantifiers": "Every coefficient of each cᵢ and of all three marked polynomials is quantified.",
+      "scope_and_credit": "Asgarli and Ghioca, §1.1 and Conjecture 2.6(4).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "706396a158fae5dd7a823ede68b2c1423d7a016e98c9ca19c1135d896bf7f56e",
+  "repository": "lean4human/L4H-20261208-090501-2424-AsgarliGhiocaCollidingOrbitsConjecture26",
+  "reviewer_operation": "site-review-O4LRXJl50GnD9hZstxhp04Ba1_MFe9h_b2Wg7plCnJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The same conjecture occurs at §2.3 in both arXiv versions and the journal text. Section 1.1 fixes algebraic closures and positive natural-number iterates. Equation (2.3.1) and the opening hypotheses are represented by the monic family and three section polynomials. The antecedent quantifies two positive times at each member of an infinite common parameter set. The target retains all four alternatives, the shared time and family witnesses in (1), the fixed index and time in (2), the per-parameter additivity and two preperiodic differences in (3), and the separate coefficient requirements in (4). Conjectures 9.1 and 9.2 and Questions 9.9 and 9.10 have their own statements and domains.",
+  "source_digest": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90",
+  "target_id": "proposition"
+}

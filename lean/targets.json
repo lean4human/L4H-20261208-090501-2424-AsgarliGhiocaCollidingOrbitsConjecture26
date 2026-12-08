@@ -24,6 +24,30 @@
           "value": "当两个变化的起点在无穷多个参数处都能到达同一个变化的目标时，猜想问是否必有四类动力学或算术关系之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes p dividing d, d = 2, finite base fields, and equal marked sections. Initial hits and persistent hits are strictly positive. Condition (1) permits zero orbit times.",
+        "correspondence": {
+          "conclusion": "At least one of the commuting family relation, a persistent hit, additive specializations with both differences preperiodic, or prime-field algebraicity of the listed coefficients.",
+          "correspondence": "Both publication languages and the frozen manuscript agree with the formal target. A polynomial identity over the infinite closure allows the orbit relation to choose an orientation globally.",
+          "definitions": "Polynomial evaluation uses the canonical algebraic closure. The orbit exponents are compositional iterates. Prime-field algebraicity is coefficientwise.",
+          "hypotheses": "Arbitrary prime characteristic, fixed degree d ≥ 2, normal form, three marked polynomials over L and infinitely many parameters with two positive-time hits.",
+          "reviewer": "site-review-O4LRXJl50GnD9hZstxhp04Ba1_MFe9h_b2Wg7plCnJg",
+          "scope": "The entire implication in Conjecture 2.6. Its context includes narrow earlier theorems for x^d + λ and fixed marked points.",
+          "source_statement": "arXiv:2508.06279v2 §2.3, Conjecture 2.6, equations (2.3.1)–(2.3.2), pp. 6–7. Section 1.1, p. 1, fixes iteration and field conventions."
+        },
+        "dependencies": "The target imports Mathlib. The independently compiled full disproof imports Target and uses Mathlib through that file.",
+        "domains": "Any field L of prime characteristic and its algebraic closure, polynomial families over L and positive or nonnegative iterate times as indicated by each clause.",
+        "evidence": {
+          "audit_sha256": "2b39989dd0b2b4ef2f55747fdc4e01d614973410a05acd2876a2cd2bbc36b9e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "706396a158fae5dd7a823ede68b2c1423d7a016e98c9ca19c1135d896bf7f56e"
+        },
+        "nonvacuity": "A translated Frobenius family in characteristic two has common hits on infinitely many roots of unity. This also provides a witness against every consequent.",
+        "preparer": "site-publication-7097528ab7bf7ddb47ca8869f1dd0ddd84a25a6c",
+        "reviewer": "site-review-O4LRXJl50GnD9hZstxhp04Ba1_MFe9h_b2Wg7plCnJg",
+        "source_sha256": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90",
+        "target_digest": "9a6a2bcfa9fdc0caa7c52e7e74fd43c061381b59f00f82876bb6e7b037e510a0"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "7097528ab7bf7ddb47ca8869f1dd0ddd84a25a6c",
         "sha256": "0aff56d9bab2181643fa8236e0e5783b704619ff4adaebcafb41dbc4fa9feb90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a6a2bcfa9fdc0caa7c52e7e74fd43c061381b59f00f82876bb6e7b037e510a0"
     }
   }
